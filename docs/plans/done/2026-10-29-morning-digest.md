@@ -1,8 +1,9 @@
 ---
 plan: morning-digest
-status: ready
+status: done
 owner: rook
 opened: 2026-10-29
+closed: 2026-12-27
 ---
 
 # Morning digest
@@ -77,3 +78,15 @@ page again with `LANE_MARKER` unset (the banner reads "no marker set") and uploa
 link. Move this plan to `docs/plans/done/` with its issue list.
 
 Done when: the preview link no longer shows the lane marker.
+
+## Issues
+
+| # | Issue | Blocked by | Worker | Closed |
+|---|-------|-----------|--------|--------|
+| 1 | [Run log reader](https://github.com/FelipeNystrom/rig-morning-digest/issues/1) | — | omp · gpt-6.2-sol · default | 2026-12-27 |
+| 2 | [Digest page](https://github.com/FelipeNystrom/rig-morning-digest/issues/2) | #1 contract | omp · gpt-6.2-sol · low | 2026-12-27 |
+| 3 | [Digest JSON](https://github.com/FelipeNystrom/rig-morning-digest/issues/3) | #1 contract; #2 to verify parity | omp · gpt-6.2-sol · low | 2026-12-27 |
+| 4 | [Status board digest links](https://github.com/FelipeNystrom/rig-morning-digest/issues/4) | #1 contract; #2 to verify links | omp · gpt-6.2-sol · high | 2026-12-27 |
+| 5 | [Digest route tests](https://github.com/FelipeNystrom/rig-morning-digest/issues/5) | #1 contract; #2 and #3 to run | omp · gpt-6.2-sol · low | 2026-12-27 |
+| 6 | [Publish the digest review preview](https://github.com/FelipeNystrom/rig-morning-digest/issues/6) | #1–5 | omp · gpt-6.2-sol · default | 2026-12-27 |
+| 7 | [Remove lane marker and archive the plan](https://github.com/FelipeNystrom/rig-morning-digest/issues/7) | #6 and reviewer response | omp · gpt-6.2-sol · default | 2026-12-27 |
