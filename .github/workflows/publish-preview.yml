@@ -1,0 +1,37 @@
+name: Publish digest preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: digest-preview
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Materialize the exported preview
+        env:
+          PREVIEW: ${{ secrets.RIG_PREVIEW_HTML_B64 }}
+        run: |
+          test -n "$PREVIEW"
+          mkdir preview
+          printf '%s' "$PREVIEW" | base64 --decode > preview/digest-2026-10-28.html
+          test -s preview/digest-2026-10-28.html
+      - name: Upload the preview artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: preview
+          retention-days: 1
+      - name: Deploy the preview
+        id: deployment
+        uses: actions/deploy-pages@v4
